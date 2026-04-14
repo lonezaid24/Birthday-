@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>// TUFΛIL LONE :: B-DAY LOCK //</title>
+  <!-- Premium fonts: Orbitron + Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ===== RESET & PERFORMANCE ===== */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: #000; }
+    body {
+      background: #000;
+      color: #d0f0ff;
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    /* ===== BLUE CYBER GRID (premium animated) ===== */
+    .cyber-grid {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 100%;
+      z-index: -1;
+      background-color: #000;
+      background-image: 
+        linear-gradient(rgba(0, 180, 255, 0.07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0, 180, 255, 0.07) 1px, transparent 1px),
+        radial-gradient(circle at 20% 30%, rgba(0, 200, 255, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(100, 150, 255, 0.04) 0%, transparent 50%);
+      background-size: 56px 56px, 56px 56px, 100% 100%, 100% 100%;
+      animation: gridFlow 28s linear infinite;
+      pointer-events: none;
+      will-change: background-position;
+    }
+    @keyframes gridFlow {
+      0% { background-position: 0 0, 0 0, 0 0, 0 0; }
+      100% { background-position: 56px 56px, 56px 56px, 0 0, 0 0; }
+    }
+    .scan-overlay {
+      position: fixed; top:0; left:0; width:100%; height:100%;
+      background: repeating-linear-gradient(0deg, transparent 0px, rgba(0,180,255,0.02) 2px, transparent 3px);
+      pointer-events: none; z-index:0; opacity:0.35;
+    }
+
+    /* ===== MAIN CONTAINER ===== */
+    .container { max-width: 1300px; margin: 0 auto; padding: 1.5rem 2rem; position: relative; z-index: 5; }
+
+    /* ===== TYPOGRAPHY ===== */
+    h1,h2,h3,.glitch-font { font-family: 'Orbitron', sans-serif; font-weight: 600; letter-spacing: 1px; }
+    .neon-text { color: #b0e0ff; text-shadow: 0 0 8px #0af, 0 0 20px #0cf; }
+    .cyan-glow { color: #a0f0ff; text-shadow: 0 0 6px #0ff; }
+
+    /* ===== ZL BYPASS (top left - subtle) ===== */
+    .zl-corner {
+      position: fixed; top: 18px; left: 22px; z-index: 999;
+      font-family: 'Orbitron', sans-serif; font-weight: 700; font-size: 1.3rem;
+      color: rgba(0, 200, 255, 0.4); text-shadow: 0 0 5px #0af;
+      cursor: pointer; user-select: none; transition: 0.2s;
+      background: rgba(0,0,0,0.1); padding: 4px 10px; border-radius: 30px;
+      backdrop-filter: blur(4px); border: 1px solid rgba(0,200,255,0.15);
+      letter-spacing: 1px;
+      opacity: 0.7;
+    }
+    .zl-corner:hover { color: #0ff; text-shadow: 0 0 12px #0ff; border-color: #0cf; background: rgba(0,40,60,0.3); opacity: 1; }
+
+    /* Hidden input for PIN (off‑screen but focusable) */
+    #hiddenPinInput {
+      position: fixed;
+      top: -100px;
+      left: -100px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* ===== COUNTDOWN ===== */
+    .countdown-section { margin: 1.5rem 0 2rem; }
+    .countdown-grid { display: flex; flex-direction: column; align-items: center; gap: 1.5rem; }
+    .countdown-row { display: flex; justify-content: center; gap: clamp(1.5rem, 7vw, 5rem); flex-wrap: wrap; }
+    .countdown-item {
+      min-width: 150px; text-align: center; padding: 1.5rem 0.8rem;
+      background: rgba(0, 30, 40, 0.4); backdrop-filter: blur(12px);
+      border: 1.8px solid #0cf; border-radius: 30px;
+      box-shadow: 0 0 30px rgba(0, 180, 255, 0.2), inset 0 0 12px rgba(0,200,255,0.1);
+    }
+    .countdown-number {
+      font-family: 'Orbitron', sans-serif; font-size: clamp(4rem, 13vw, 7rem); font-weight: 900;
+      line-height: 1.1; color: #d0f0ff; text-shadow: 0 0 18px #0af, 0 0 40px #0cf; letter-spacing: 6px;
+    }
+    .countdown-label {
+      display: block; font-family: 'Poppins', sans-serif; font-weight: 500; text-transform: uppercase;
+      letter-spacing: 5px; font-size: 1rem; color: #b0e0ff; margin-top: 10px;
+    }
+
+    /* ===== LOCKED CONTENT ===== */
+    #mainContent { display: none; }
+    #mainContent.unlocked { display: block; }
+
+    .hero { min-height: 30vh; display: flex; justify-content: center; align-items: center; text-align: center; margin-bottom: 2rem; }
+    .typewriter {
+      font-family: 'Orbitron', monospace; font-size: clamp(2.2rem, 8vw, 4.2rem); font-weight: 700;
+      border-right: 3px solid #0cf; padding-right: 15px; display: inline-block;
+      white-space: nowrap; overflow: hidden; animation: blinkCursor 0.9s infinite;
+    }
+    @keyframes blinkCursor { 0%,100%{ border-color: #0cf; } 50%{ border-color: transparent; } }
+
+    .section-title { font-size: 2.2rem; margin: 2.5rem 0 1.8rem; border-left: 8px solid; padding-left: 1.8rem; }
+    .title-green { border-color: #0fa; color: #b0ffc0; }
+    .title-blue { border-color: #0cf; color: #a0e0ff; }
+
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; margin: 2.5rem 0;
+    }
+    .rage-card {
+      padding: 2rem 1.2rem; text-align: center; font-weight: 500; font-size: 1.3rem;
+      backdrop-filter: blur(10px); border: 1.5px solid #2cf; border-radius: 32px;
+      background: rgba(0, 20, 30, 0.3); transition: all 0.25s cubic-bezier(0.2,0.9,0.4,1);
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.5s ease, box-shadow 0.2s, border-color 0.2s;
+      will-change: transform, opacity;
+    }
+    .rage-card.visible { opacity: 1; transform: translateY(0); }
+    .rage-card:hover {
+      transform: scale(1.03) translateY(-6px); border-color: #0ff;
+      box-shadow: 0 0 38px rgba(0, 200, 255, 0.4), inset 0 0 18px rgba(0,200,255,0.2);
+      background: rgba(10, 40, 50, 0.45);
+    }
+
+    .emotional-section {
+      margin: 3.5rem 0; padding: 2.5rem; border-radius: 40px;
+      background: rgba(0, 30, 50, 0.3); backdrop-filter: blur(10px);
+      border: 1.5px solid #8cf; box-shadow: 0 0 40px rgba(100,180,255,0.2);
+    }
+    .emotional-title {
+      font-size: 2.2rem; color: #c0e0ff; text-shadow: 0 0 10px #8cf; margin-bottom: 1.5rem;
+      font-family: 'Orbitron'; border-left: 6px solid #8cf; padding-left: 1.5rem;
+    }
+    .emotional-text {
+      font-size: 1.2rem; line-height: 1.8; color: #d8f0ff; text-shadow: 0 0 5px #0af;
+      column-count: 2; column-gap: 2.5rem;
+    }
+    @media (max-width: 700px) { .emotional-text { column-count: 1; } }
+
+    .hud-panel {
+      display: flex; align-items: center; gap: 2.5rem; flex-wrap: wrap;
+      padding: 2rem 2.5rem; background: rgba(0, 25, 35, 0.35); backdrop-filter: blur(8px);
+      border: 1px solid #0cf; border-radius: 48px;
+    }
+    .killfeed-line { font-size: 1.5rem; padding: 0.6rem 0; border-bottom: 1px dashed #4cf; animation: slideInKill 0.5s; white-space: nowrap; }
+    @keyframes slideInKill { 0%{ opacity:0; transform:translateX(-35px); } 100%{ opacity:1; transform:translateX(0); } }
+
+    .message-block {
+      text-align: center; margin: 4rem 0 2rem; padding: 3rem 2rem;
+      background: rgba(0, 15, 25, 0.3); backdrop-filter: blur(8px);
+      border-radius: 60px 20px 60px 20px; border: 1px solid #8cf;
+    }
+    .footer { text-align: center; padding: 2.5rem 0 1rem; border-top: 1px solid #1a4a6a; }
+
+    .sound-control {
+      position: fixed; bottom: 25px; right: 25px; z-index: 99;
+      background: rgba(0,20,30,0.6); backdrop-filter: blur(8px);
+      border: 1.5px solid #0cf; border-radius: 50px; padding: 12px 22px;
+      font-size: 1.1rem; color: #b0e0ff; cursor: pointer; transition: 0.2s;
+      font-family: 'Orbitron'; box-shadow: 0 0 18px #0cf3;
+    }
+    .sound-control:hover { background: #0a3a4a; box-shadow: 0 0 28px #0cf; }
+
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 0.7s, transform 0.7s; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 600px) {
+      .container { padding: 1rem 1.2rem; }
+      .countdown-item { min-width: 120px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cyber-grid"></div>
+  <div class="scan-overlay"></div>
+
+  <!-- Hidden input for PIN entry (no visual hints) -->
+  <input type="text" id="hiddenPinInput" inputmode="numeric" autocomplete="off">
+
+  <!-- ZL BYPASS CORNER (only text, no hints) -->
+  <div class="zl-corner" id="zlTrigger">ZL.</div>
+
+  <main class="container">
+    <!-- COUNTDOWN -->
+    <section class="countdown-section">
+      <div class="countdown-grid">
+        <div class="countdown-row">
+          <div class="countdown-item"><div class="countdown-number" id="days">00</div><span class="countdown-label">DAYS</span></div>
+          <div class="countdown-item"><div class="countdown-number" id="hours">00</div><span class="countdown-label">HOURS</span></div>
+        </div>
+        <div class="countdown-row">
+          <div class="countdown-item"><div class="countdown-number" id="minutes">00</div><span class="countdown-label">MINUTES</span></div>
+          <div class="countdown-item"><div class="countdown-number" id="seconds">00</div><span class="countdown-label">SECONDS</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCKED MAIN CONTENT -->
+    <div id="mainContent">
+      <section class="hero">
+        <div id="typingLine1" class="typewriter">System Initialized...</div>
+      </section>
+
+      <h2 class="section-title title-green">// SYSTEM LOGS //</h2>
+      <div class="cards-grid">
+        <div class="rage-card fade-up">💀 Still playing like it’s your first match</div>
+        <div class="rage-card fade-up">🎯 Enemy fear level: 0</div>
+        <div class="rage-card fade-up">📉 Lag isn’t the problem… you are</div>
+        <div class="rage-card fade-up">🔫 Clutch button missing?</div>
+        <div class="rage-card fade-up">🔋 KD lower than your battery %</div>
+        <div class="rage-card fade-up">🕹️ “One more game” — last words</div>
+        <div class="rage-card fade-up">🧠 Aim assist: OFF (since birth)</div>
+        <div class="rage-card fade-up">💢 Tilt level: EXPERT</div>
+        <div class="rage-card fade-up">📦 Loot goblin but no kills</div>
+      </div>
+
+      <section class="emotional-section fade-up">
+        <div class="emotional-title">// HEART LOG: DECRYPTED //</div>
+        <div class="emotional-text">
+          Tufail,<br><br>
+          You’re not just my cousin — you’re the brother I never asked for but definitely deserved. From childhood console wars to late-night BGMI clutches (where you somehow always blame the ping), you've been the constant chaos that makes life feel like a co-op campaign on hard mode. I’ve watched you grow from that kid who couldn't figure out the inventory menu to someone who still can't figure out the inventory menu, but with confidence. And honestly? That's the energy we all need.<br><br>
+          You’re the kind of person who turns a random Tuesday into a LAN party, who makes losing feel like a inside joke, and who reminds everyone that a little bit of rage quit is just part of the process. Behind all the trash talk and “one more game” lies a heart that’s fiercely loyal, stupidly funny, and weirdly wise when no one expects it. You’ve been my duo in more than just games — through every ridiculous plan, every 2 AM snack raid, and every moment where we questioned our life choices. I wouldn't trade that for a 20-kill streak.<br><br>
+          So here's to another year of questionable aim, legendary comebacks, and the kind of friendship that respawns stronger every time. May your ping be low, your frames high, and your birthday cake exactly as sweet as your rage quits. You're a legend in your own right, and I'm just glad I get to spectate.<br><br>
+          Happy birthday, brother. Let's go touch some grass — after one more match.<br>
+          — Zaid
+        </div>
+      </section>
+
+      <section class="hud-section fade-up">
+        <h2 class="section-title title-blue">// HUD: LIVE FEED //</h2>
+        <div class="hud-panel">
+          <div class="crosshair">
+            <svg viewBox="0 0 100 100" width="70" height="70" fill="none" stroke="#0cf" stroke-width="3">
+              <circle cx="50" cy="50" r="30" stroke="#0cf" stroke-width="2.5" stroke-dasharray="8 8"/>
+              <line x1="50" y1="10" x2="50" y2="30" stroke="#0ff" stroke-width="3"/>
+              <line x1="50" y1="70" x2="50" y2="90" stroke="#0ff" stroke-width="3"/>
+              <line x1="10" y1="50" x2="30" y2="50" stroke="#0ff" stroke-width="3"/>
+              <line x1="70" y1="50" x2="90" y2="50" stroke="#0ff" stroke-width="3"/>
+              <circle cx="50" cy="50" r="7" fill="#0cf" stroke="none"/>
+            </svg>
+          </div>
+          <div class="killfeed">
+            <div class="killfeed-line">🔹 Tufail Lone eliminated by AGE+1</div>
+            <div class="killfeed-line" style="animation-delay:0.2s;">🔸 [SYSTEM] Birthday.exe triggered</div>
+            <div class="killfeed-line" style="animation-delay:0.4s;">🔹 Rage quit? Not yet.</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="message-block fade-up">
+        <div class="birthday-main neon-text" style="font-size:3rem;">Happy Birthday Tufail Lone</div>
+        <div style="font-size:1.8rem; color:#b0e0ff;">Another year, same chaos</div>
+      </section>
+
+      <footer class="footer"><span>Created by Zaid Lone</span></footer>
+    </div>
+  </main>
+
+  <!-- SOUND TOGGLE -->
+  <div class="sound-control" id="soundToggle">🔇 ENABLE TICK</div>
+
+  <script>
+    (function(){
+      "use strict";
+
+      // ---------- COUNTDOWN (April 16) ----------
+      function getNextApril16() {
+        const now = new Date();
+        const year = now.getFullYear();
+        let target = new Date(year, 3, 16, 0, 0, 0);
+        if (now > target) target = new Date(year + 1, 3, 16);
+        return target;
+      }
+
+      const daysEl = document.getElementById('days');
+      const hoursEl = document.getElementById('hours');
+      const minutesEl = document.getElementById('minutes');
+      const secondsEl = document.getElementById('seconds');
+      let countdownFinished = false;
+
+      function updateCountdown() {
+        if (countdownFinished) return;
+        const target = getNextApril16();
+        const diff = target - new Date();
+        if (diff <= 0) {
+          daysEl.textContent = '00'; hoursEl.textContent = '00'; 
+          minutesEl.textContent = '00'; secondsEl.textContent = '00';
+          if (!countdownFinished) { countdownFinished = true; unlockContent(); }
+          return;
+        }
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff % 86400000) / 3600000);
+        const minutes = Math.floor((diff % 3600000) / 60000);
+        const seconds = Math.floor((diff % 60000) / 1000);
+        daysEl.textContent = days.toString().padStart(2, '0');
+        hoursEl.textContent = hours.toString().padStart(2, '0');
+        minutesEl.textContent = minutes.toString().padStart(2, '0');
+        secondsEl.textContent = seconds.toString().padStart(2, '0');
+      }
+      updateCountdown();
+      const countdownInterval = setInterval(updateCountdown, 1000);
+
+      // ---------- UNLOCK CONTENT ----------
+      const mainContent = document.getElementById('mainContent');
+      function unlockContent() {
+        if (mainContent.classList.contains('unlocked')) return;
+        mainContent.classList.add('unlocked');
+        startTyping();
+        setTimeout(() => {
+          document.querySelectorAll('.fade-up, .rage-card').forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight-50) el.classList.add('visible');
+          });
+          observerElements();
+        }, 150);
+        countdownFinished = true;
+      }
+
+      function startTyping() {
+        const line1 = document.getElementById('typingLine1');
+        if (line1.dataset.typed === 'true') return;
+        line1.dataset.typed = 'true';
+        const text = 'System Initialized...';
+        let i = 0;
+        line1.textContent = '';
+        line1.style.borderRight = '3px solid #0cf';
+        function type() {
+          if (i < text.length) { line1.textContent += text.charAt(i); i++; setTimeout(type, 65); }
+          else { line1.style.borderRight = '3px solid transparent'; }
+        }
+        type();
+      }
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+      }, { threshold: 0.15 });
+      function observerElements() {
+        document.querySelectorAll('.fade-up, .rage-card').forEach(el => observer.observe(el));
+      }
+
+      // ---------- ZL BYPASS (5 taps + secret PIN 521984) ----------
+      const zlBtn = document.getElementById('zlTrigger');
+      const hiddenInput = document.getElementById('hiddenPinInput');
+      let tapCount = 0;
+      let tapTimer = null;
+      let bypassActive = false;
+      let pinBuffer = '';
+
+      // When hidden input value changes, check PIN
+      hiddenInput.addEventListener('input', function(e) {
+        if (!bypassActive) {
+          // If bypass not active, ignore and clear
+          hiddenInput.value = '';
+          return;
+        }
+        const val = hiddenInput.value;
+        // Only keep digits
+        const digits = val.replace(/\D/g, '');
+        hiddenInput.value = digits;
+        pinBuffer = digits;
+        
+        if (pinBuffer === '521984') {
+          unlockContent();
+          // Deactivate bypass and clean up
+          bypassActive = false;
+          hiddenInput.value = '';
+          hiddenInput.blur();
+          pinBuffer = '';
+          // Reset visual
+          zlBtn.style.color = '';
+        }
+      });
+
+      // Prevent form submission or other actions
+      hiddenInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+        }
+      });
+
+      zlBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        tapCount++;
+        if (tapCount === 1) {
+          tapTimer = setTimeout(() => { 
+            tapCount = 0; 
+            if (bypassActive) {
+              bypassActive = false;
+              hiddenInput.blur();
+              hiddenInput.value = '';
+              zlBtn.style.color = '';
+            }
+          }, 1000);
+        } else if (tapCount >= 5) {
+          clearTimeout(tapTimer);
+          tapCount = 0;
+          // Activate bypass mode
+          bypassActive = true;
+          pinBuffer = '';
+          hiddenInput.value = '';
+          // Subtle visual feedback (only temporary glow)
+          zlBtn.style.color = '#0ff';
+          // Focus hidden input so keyboard appears on mobile
+          hiddenInput.focus();
+          // Set a timeout to reset bypass if no PIN entered within 8 seconds
+          setTimeout(() => {
+            if (bypassActive) {
+              bypassActive = false;
+              hiddenInput.blur();
+              hiddenInput.value = '';
+              zlBtn.style.color = '';
+            }
+          }, 8000);
+        } else {
+          clearTimeout(tapTimer);
+          tapTimer = setTimeout(() => { 
+            tapCount = 0; 
+            if (bypassActive) {
+              bypassActive = false;
+              hiddenInput.blur();
+              hiddenInput.value = '';
+              zlBtn.style.color = '';
+            }
+          }, 1000);
+        }
+      });
+
+      // If user clicks elsewhere, optionally deactivate bypass? Not required, but we keep it active until timeout or success.
+
+      // Auto-unlock if countdown already passed
+      if (new Date() >= getNextApril16()) unlockContent();
+
+      // ---------- AUDIO (tick) ----------
+      let audioCtx = null, tickEnabled = false, tickInterval = null;
+      const soundToggle = document.getElementById('soundToggle');
+
+      function initAudio() { if (!audioCtx) try { audioCtx = new (window.AudioContext||window.webkitAudioContext)(); } catch(e){} }
+      function playTick() {
+        if (!audioCtx || audioCtx.state !== 'running') return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain();
+        osc.type = 'sine'; osc.frequency.value = 880;
+        gain.gain.setValueAtTime(0.1, now); gain.gain.exponentialRampToValueAtTime(0.0001, now+0.07);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(now+0.07);
+      }
+      function startTickLoop() {
+        if (tickInterval) clearInterval(tickInterval);
+        tickInterval = setInterval(() => { if (tickEnabled && audioCtx?.state === 'running') playTick(); }, 1000);
+      }
+      async function enableAudio() {
+        if (!audioCtx) initAudio();
+        if (audioCtx) {
+          if (audioCtx.state === 'suspended') await audioCtx.resume();
+          tickEnabled = true; soundToggle.textContent = '🔊 TICK ACTIVE';
+          startTickLoop(); playTick();
+        }
+      }
+      function disableAudio() {
+        tickEnabled = false; soundToggle.textContent = '🔇 ENABLE TICK';
+        if (tickInterval) { clearInterval(tickInterval); tickInterval = null; }
+      }
+      soundToggle.addEventListener('click', async (e) => {
+        e.stopPropagation();
+        if (!tickEnabled) await enableAudio(); else disableAudio();
+      });
+      document.addEventListener('click', () => { if (!audioCtx) initAudio(); }, { once: true });
+
+      window.addEventListener('beforeunload', () => {
+        clearInterval(countdownInterval);
+        if (tickInterval) clearInterval(tickInterval);
+        if (audioCtx) audioCtx.close();
+      });
+    })();
+  </script>
+</body>
+</html>
